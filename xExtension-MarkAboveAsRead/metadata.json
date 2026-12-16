@@ -1,0 +1,8 @@
+{
+  "name": "Mark Above as Read",
+  "author": "Project contributors",
+  "description": "Mark the selected article and all loaded articles above it as read.",
+  "version": "0.1.0",
+  "entrypoint": "MarkAboveAsRead",
+  "type": "user"
+}
