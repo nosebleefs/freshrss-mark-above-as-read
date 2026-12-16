@@ -1,0 +1,46 @@
+#stream.normal .flux_header { position: relative; }
+#stream.normal .mark-above-item {
+    position: absolute;
+    inset-inline-end: 9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+    list-style: none;
+}
+#stream.normal .flux_header:hover .mark-above-item,
+#stream.normal .flux_header:focus-within .mark-above-item {
+    opacity: 1;
+    pointer-events: auto;
+}
+#stream.normal .mark-above-button {
+    font: inherit;
+    font-size: 0.8rem;
+    padding: 3px 8px;
+    color: ButtonText;
+    background: ButtonFace;
+    border: 1px solid GrayText;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#stream.normal .mark-above-button:focus-visible { outline: 2px solid Highlight; }
+@media (any-pointer: coarse), (hover: none) {
+    #stream.normal .mark-above-item {
+        position: static;
+        transform: none;
+        opacity: 1;
+        pointer-events: auto;
+        flex: 0 0 auto;
+        min-width: 44px;
+    }
+    #stream.normal .mark-above-button {
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 1.1rem;
+        padding: 0 4px;
+        touch-action: manipulation;
+    }
+    #stream.normal .mark-above-label { display: none; }
+}
