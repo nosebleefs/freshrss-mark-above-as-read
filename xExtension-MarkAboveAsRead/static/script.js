@@ -9,8 +9,6 @@
         for (const header of headers) {
             if (header.querySelector('.mark-above-item')) continue;
             const article = header.closest('.flux');
-            const item = document.createElement('li');
-            item.className = 'item mark-above-item';
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'mark-above-button';
@@ -19,11 +17,7 @@
             const icon = document.createElement('span');
             icon.textContent = '↑✓';
             icon.setAttribute('aria-hidden', 'true');
-            const text = document.createElement('span');
-            text.className = 'mark-above-label';
-            text.textContent = ' Mark above as read';
-            text.setAttribute('aria-hidden', 'true');
-            button.append(icon, text);
+            button.append(icon);
             button.addEventListener('click', event => {
                 event.preventDefault();
                 event.stopPropagation();
@@ -35,8 +29,14 @@
                 if (count > 100 && !window.confirm(`Mark ${count} loaded articles as read?`)) return;
                 window.mark_previous_read(article);
             });
+            // Some themes group the date with the title in a nested row.
+            const date = header.querySelector(':scope > .item.date') ||
+                header.querySelector('.date, time[datetime]');
+            const nested = date && date.parentElement !== header;
+            const item = document.createElement(nested ? 'span' : 'li');
+            item.className = nested ? 'mark-above-item' : 'item mark-above-item';
             item.append(button);
-            header.append(item);
+            (date?.parentElement || header).insertBefore(item, date);
         }
     }
     let observer;
