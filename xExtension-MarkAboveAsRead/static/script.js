@@ -1,7 +1,7 @@
 'use strict';
 (() => {
     const selector = '#stream.normal > .flux > .flux_header';
-    const label = 'Mark this article and everything above it as read';
+    const label = 'Mark all above as read (including this article)';
     function addButtons(root) {
         if (!window.context || window.context.anonymous ||
             typeof window.mark_previous_read !== 'function') return;
@@ -14,9 +14,20 @@
             button.className = 'mark-above-button';
             button.title = label;
             button.setAttribute('aria-label', label);
-            const icon = document.createElement('span');
-            icon.textContent = '↑✓';
+            const svgNS = 'http://www.w3.org/2000/svg';
+            const icon = document.createElementNS(svgNS, 'svg');
+            icon.setAttribute('class', 'mark-above-icon');
+            icon.setAttribute('viewBox', '0 0 24 24');
+            icon.setAttribute('fill', 'none');
+            icon.setAttribute('stroke', 'currentColor');
+            icon.setAttribute('stroke-width', '2');
+            icon.setAttribute('stroke-linecap', 'round');
+            icon.setAttribute('stroke-linejoin', 'round');
             icon.setAttribute('aria-hidden', 'true');
+            icon.setAttribute('focusable', 'false');
+            const strokes = document.createElementNS(svgNS, 'path');
+            strokes.setAttribute('d', 'm3 6 2 2 4-4 M12 6h9 m-18 7 2 2 4-4 M12 13h9 m-18 7 2 2 4-4 M12 20h9');
+            icon.append(strokes);
             button.append(icon);
             button.addEventListener('click', event => {
                 event.preventDefault();
