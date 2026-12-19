@@ -2,9 +2,11 @@
 
 A small user extension that marks the selected article and all loaded articles above it as read, in the current Normal view.
 
-## Version 0.1.2
+## Version 0.1.3
 
-A rounded blue button with a white list-check icon replaces the original text symbol. It keeps its own space immediately before the timestamp. Hover over the icon for a native tooltip or use the keyboard to reveal its visible focus indicator. The design works against light and dark backgrounds, respects reduced-motion and forced-colour preferences, and retains a 44px minimum touch target on iPad and other touchscreens. The read action is unchanged.
+The blue button shows an upward arrow beside article lines and a check mark. It marks the current article and all loaded articles above it as read. Moving the pointer to another row hides the previous button immediately. Keyboard users can still tab to the control.
+
+The button sits vertically centred in its own slot beside the timestamp. When the date shares a block with the title, the button follows that block so a second line cannot pull it down. Touchscreens keep the always-visible 44px target.
 
 To upgrade, replace the installed extension folder with the one from this version and reload FreshRSS. Refresh cached assets if the old button still appears.
 
@@ -25,7 +27,7 @@ Check that the file is at `extensions/xExtension-MarkAboveAsRead/metadata.json`.
 
 ## Scope and compatibility
 
-This is a preview (0.1.2), reviewed against FreshRSS's upstream `edge` Normal view and native `mark_previous_read()` function. It has not been integration-tested against a deployed FreshRSS version or on physical iPad hardware. It works on loaded rows in their displayed order only, not earlier unloaded pages. Theme and responsive layout adjustments may be necessary. The extension intentionally has no effect in anonymous sessions or unsupported views. Read status is shared across labels by FreshRSS itself.
+This is a preview (0.1.3), reviewed against FreshRSS's upstream `edge` Normal view and native `mark_previous_read()` function. It has not been integration-tested against a deployed FreshRSS version or on physical iPad hardware. It works on loaded rows in their displayed order only, not earlier unloaded pages. Theme and responsive layout adjustments may be necessary. The extension intentionally has no effect in anonymous sessions or unsupported views. Read status is shared across labels by FreshRSS itself.
 
 ## Manual test checklist
 
@@ -37,7 +39,8 @@ This is a preview (0.1.2), reviewed against FreshRSS's upstream `edge` Normal vi
 6. Test iPad Safari in portrait and landscape, with and without a keyboard; check that tapping does not open the article.
 7. Check a long title and timestamp. Confirm that the icon leaves the date visible and the date stays in place on hover.
 8. Check light and dark themes, keyboard focus, reduced motion and the persistent touch button.
-9. Reload and verify persistence and unread counters.
+9. Click a button with the mouse and hover another row. Check that only the new row shows a button. Try a tall row with a thumbnail and a two-line title.
+10. Reload and verify persistence and unread counters.
 
 ## References
 
