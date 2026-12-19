@@ -1,10 +1,10 @@
-/* Reserve space before the timestamp, even when hidden on desktop. */
+/* Reserve a separate slot in the full row, even when hidden on desktop. */
 #stream.normal .flux_header .mark-above-item {
     position: static;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    align-self: center;
+    align-self: stretch;
     vertical-align: middle;
     flex: 0 0 auto;
     width: auto;
@@ -14,12 +14,16 @@
     list-style: none;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 140ms ease-out;
 }
 #stream.normal .flux_header:hover .mark-above-item,
-#stream.normal .flux_header:focus-within .mark-above-item {
+#stream.normal .flux_header .mark-above-item:has(> .mark-above-button:focus-visible) {
     opacity: 1;
     pointer-events: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+    #stream.normal .flux_header:hover .mark-above-item {
+        transition: opacity 120ms ease-out;
+    }
 }
 #stream.normal .mark-above-button {
     display: inline-flex;
