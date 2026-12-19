@@ -26,12 +26,14 @@
             icon.setAttribute('aria-hidden', 'true');
             icon.setAttribute('focusable', 'false');
             const strokes = document.createElementNS(svgNS, 'path');
-            strokes.setAttribute('d', 'm3 6 2 2 4-4 M12 6h9 m-18 7 2 2 4-4 M12 13h9 m-18 7 2 2 4-4 M12 20h9');
+            strokes.setAttribute('d', 'M2.5 8 7 3.5 11.5 8 M7 4v14 M14 5h7 M14 10h7 M12 17l3.5 3.5L22 14');
             icon.append(strokes);
             button.append(icon);
             button.addEventListener('click', event => {
                 event.preventDefault();
                 event.stopPropagation();
+                // Release pointer focus without interrupting keyboard navigation.
+                if (event.detail > 0) button.blur();
                 let count = 0;
                 for (let entry = article; entry; entry = entry.previousElementSibling) {
                     if (entry.matches('.flux.not_read[data-entry]')) count++;
@@ -40,14 +42,17 @@
                 if (count > 100 && !window.confirm(`Mark ${count} loaded articles as read?`)) return;
                 window.mark_previous_read(article);
             });
-            // Some themes group the date with the title in a nested row.
+            // A nested date can sit on the bottom line of a multi-line title.
+            // Anchor the control to the full header, outside that text block.
             const date = header.querySelector(':scope > .item.date') ||
                 header.querySelector('.date, time[datetime]');
-            const nested = date && date.parentElement !== header;
-            const item = document.createElement(nested ? 'span' : 'li');
-            item.className = nested ? 'mark-above-item' : 'item mark-above-item';
+            let group = date;
+            while (group && group.parentElement !== header) group = group.parentElement;
+            const anchor = group === date ? date : group.nextElementSibling;
+            const item = document.createElement('li');
+            item.className = 'item mark-above-item';
             item.append(button);
-            (date?.parentElement || header).insertBefore(item, date);
+            header.insertBefore(item, anchor);
         }
     }
     let observer;
