@@ -1,4 +1,4 @@
-/* Keep space for the control even while it is hidden on desktop. */
+/* Reserve space before the timestamp, even when hidden on desktop. */
 #stream.normal .flux_header .mark-above-item {
     position: static;
     display: inline-flex;
@@ -14,6 +14,7 @@
     list-style: none;
     opacity: 0;
     pointer-events: none;
+    transition: opacity 140ms ease-out;
 }
 #stream.normal .flux_header:hover .mark-above-item,
 #stream.normal .flux_header:focus-within .mark-above-item {
@@ -30,14 +31,38 @@
     margin: 0;
     padding: 2px 4px;
     font: 14px/1 system-ui, sans-serif;
-    color: ButtonText;
-    background: ButtonFace;
-    border: 1px solid GrayText;
-    border-radius: 4px;
+    color: #fff;
+    background: #1d4ed8;
+    background-image: linear-gradient(180deg, #2563eb, #1d4ed8);
+    border: 1px solid #1e40af;
+    border-radius: 7px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
     cursor: pointer;
     white-space: nowrap;
+    transition: background-color 140ms ease, filter 140ms ease, box-shadow 140ms ease;
 }
-#stream.normal .mark-above-button:focus-visible { outline: 2px solid Highlight; }
+#stream.normal .mark-above-icon {
+    display: block;
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+    #stream.normal .mark-above-button:hover {
+        filter: brightness(1.08);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+    }
+}
+#stream.normal .mark-above-button:active {
+    filter: brightness(.85);
+}
+#stream.normal .mark-above-button:focus-visible {
+    /* A contrasting double ring works on both light and dark backgrounds. */
+    outline: 2px solid #fff;
+    outline-offset: 0;
+    box-shadow: 0 0 0 4px #1d4ed8;
+}
 @media (any-pointer: coarse), (hover: none) {
     #stream.normal .flux_header .mark-above-item {
         opacity: 1;
@@ -46,7 +71,28 @@
     #stream.normal .mark-above-button {
         min-width: 44px;
         min-height: 44px;
-        font-size: 18px;
         touch-action: manipulation;
+    }
+    #stream.normal .mark-above-icon {
+        width: 22px;
+        height: 22px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #stream.normal .mark-above-button,
+    #stream.normal .flux_header .mark-above-item {
+        transition: none;
+    }
+}
+@media (forced-colors: active) {
+    #stream.normal .mark-above-button {
+        color: ButtonText;
+        background: ButtonFace;
+        border-color: ButtonText;
+        box-shadow: none;
+    }
+    #stream.normal .mark-above-button:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
     }
 }
